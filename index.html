@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro policlínico rodilla</title>
+<meta name="claude:search" content="Formulario clínico para registrar atenciones del policlínico de traumatología de rodilla, en primera consulta o control. Se marcan antecedentes, anamnesis, examen físico, imágenes, diagnóstico y plan con botones, y el texto de la ficha se arma solo para copiarlo y pegarlo en el sistema de la clínica. Diseño limpio, blanco con acento verde azulado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f6,#111617);--card:light-dark(#fff,#1a2123);--ink:light-dark(#17201f,#e6eeed);--mute:light-dark(#5c6b6a,#93a3a2);--line:light-dark(#dde4e3,#2b3537);--ac:light-dark(#0d7680,#4fc1cb);--acs:light-dark(#e1f1f2,#163a3e);--hot:light-dark(#990f3d,#ff7a9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ac);color:#fff;padding:18px 16px}
+header .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.tpl{border:2px solid var(--ac);background:var(--acs)}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;color:#fff;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:600;min-height:44px}
+.tabs button[aria-pressed=true]{background:#fff;color:#0d7680}
+</style>
+<header><div class="in">
+  <div><h1>Registro policlínico de rodilla</h1><p>Marca lo que aplica; el texto se arma solo a la derecha.</p></div>
+  <div class="tabs" role="group" aria-label="Tipo de atención">
+    <button id="t-primera" data-mode="primera" aria-pressed="true">Primera consulta</button>
+    <button id="t-control" data-mode="control" aria-pressed="false">Control</button>
+    <button id="t-indic" data-mode="indic" aria-pressed="false">Indicaciones</button>
+  </div>
+</div></header>
+
+<style>
+.wrap{max-width:1320px;margin:auto;padding:16px;display:grid;gap:16px}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.sec h2{margin:0 0 10px;font-size:18px;font-weight:800;color:var(--ac)}
+.f{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0}
+@media(min-width:640px){.f{grid-template-columns:9.5em minmax(0,1fr);align-items:start}}
+.f>label,.f>span{font-size:14px;font-weight:600;color:var(--mute);padding-top:9px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.c{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:15px;line-height:1.2}
+.c:hover{border-color:var(--ac)}
+.c[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c[aria-pressed=true]{color:#0b1b1d}}
+:root[data-theme=dark] .c[aria-pressed=true]{color:#0b1b1d}
+.in-t,textarea.in-t{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px;font-size:16px;min-height:42px}
+textarea.in-t{min-height:70px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .in-t{flex:1 1 12em}
+.out{position:sticky;top:12px}
+.out .sec{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.b{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;cursor:pointer;background:var(--acs);color:var(--ink)}
+.b.pri{background:var(--ac);color:#fff;font-size:17px}
+.b.warn{background:none;border:1px solid var(--line);color:var(--hot)}
+#txt{width:100%;min-height:52vh;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.note b{color:var(--hot)}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-left:auto}
+.opt input{width:20px;height:20px}
+#msg{font-size:14px;font-weight:600;color:var(--ac)}
+/* compacto */
+body{font-size:14px}
+header{padding:10px 16px}h1{font-size:clamp(20px,3vw,24px)}header p{font-size:13px;margin-top:2px}
+.tabs button{padding:6px 12px;min-height:34px;font-size:14px}
+.wrap{padding:12px;gap:12px}
+.sec{padding:10px 12px;margin-bottom:10px;border-radius:10px}
+.sec h2{font-size:14px;margin:0 0 4px}
+.f{padding:4px 0;gap:4px}
+@media(min-width:640px){.f{grid-template-columns:7.5em minmax(0,1fr)}}
+.f>label,.f>span{font-size:12.5px;padding-top:5px}
+.ch{gap:4px}
+.c{padding:3px 9px;min-height:28px;font-size:13px;color:var(--mute)}
+.c[aria-pressed=true]{font-weight:600}
+.in-t,textarea.in-t{font-size:14px;min-height:30px;padding:4px 8px;border-radius:7px}
+textarea.in-t{min-height:44px}
+.row{gap:4px}
+.b{padding:7px 12px;min-height:34px;font-size:14px}.b.pri{font-size:15px}
+#txt{font-size:13.5px}
+@media(pointer:coarse){.c{min-height:36px;padding:6px 11px}.in-t,textarea.in-t{font-size:16px}}
+</style>
+<main class="wrap">
+  <div id="form"></div>
+  <aside class="out"><div class="sec">
+    <div class="bar">
+      <button class="b pri" id="copy">Copiar registro</button>
+      <button class="b warn" id="clear">Nuevo paciente</button>
+      <label class="opt"><input type="checkbox" id="notilde"> Sin tildes</label>
+    </div>
+    <span id="msg" aria-live="polite"></span>
+    <textarea id="txt" spellcheck="false" aria-label="Texto del registro" placeholder="El registro aparecerá aquí a medida que marques el formulario."></textarea>
+    <p class="note" id="dirty"></p>
+    <p class="note">Puedes retocar el texto aquí antes de copiar. Nada se envía ni se guarda fuera de esta pestaña.</p>
+  </div></aside>
+</main>
+
+<script>
+{
+const LADO=['derecha','izquierda','bilateral'];
+const EF=p=>({h:'Examen físico',hd:'ef:',f:[
+  {id:p+'eje',l:'Eje',t:'one',o:['neutro','valgo','varo','leve valgo','valgo simétrico','varo simétrico'],x:'ej: valgo reductible',pre:'eje '},
+  {id:p+'derr',l:'Derrame',t:'one',o:['sin derrame','mínimo derrame','leve derrame','derrame +','derrame ++']},
+  {id:p+'rom',l:'ROM',t:'one',o:['completo'],x:'ej: 0-90',pre:'rom '},
+  {id:p+'crep',l:'Crépitos',t:'one',o:['crépitos a la flexión','sin crépitos']},
+  {id:p+'dol',l:'Dolor en',t:'many',each:1,pre:'dolor ',o:['pf','pf lateral','interlínea medial','interlínea lateral','cóndilo femoral medial','cóndilo femoral lateral','BIT','pata de ganso','tendón rotuliano'],x:'otro sitio'},
+  {id:p+'neg',l:'Sin dolor',t:'many',each:1,o:['sin dolor interlíneas','sin dolor pf']},
+  {id:p+'est',l:'Estabilidad',t:'one',o:['estable','LCM impresiona estable','inestable']},
+  {id:p+'lach',l:'Lachman',t:'one',o:['neg','impresiona neg','mínimo','+','++'],pre:'lachman '},
+  {id:p+'caj',l:'Cajón anterior',t:'one',o:['neg','+'],pre:'cajón anterior '},
+  {id:p+'bva',l:'Bostezo valgo',t:'one',o:['neg','grado a','grado b','grado c'],x:'ej: grado b con tope a 20°',pre:'bostezo en valgo '},
+  {id:p+'bvr',l:'Bostezo varo',t:'one',o:['neg','grado a','grado b','grado c'],pre:'bostezo en varo '},
+  {id:p+'men',l:'Signos meniscales',t:'one',o:['neg','+'],pre:'signos meniscales '},
+  {id:p+'eft',l:'Otros hallazgos',t:'area',ph:'una línea por hallazgo (ej: tinnel +)'}]});
+const IMG=p=>({h:'Imágenes',f:[
+  {id:p+'rx',l:'Rx',t:'text',ph:'ej: valgo 4° izq, gonartrosis tricompartimental',pre:'rx: '},
+  {id:p+'rm',l:'RM',t:'area',ph:'informe resumido',fmt:v=>v?['rm:',...v]:[]}]});
+const DG=p=>({h:'Diagnóstico',hd:'dg:',f:[
+  {id:p+'obs',l:'Tipo',t:'one',o:['obs'],fmt:()=>[]},
+  {id:p+'dg',l:'Diagnóstico',t:'area',ph:'ej: condropatía pf derecha',fmt:v=>{if(!v)return[];const o=(S[p+'obs']||[])[0];const l=(S.lado||[])[0],d=l&&!/\b(der|izq|bilat)/i.test(v.join(' '))?v[0]+' '+l:v[0];return[(o?o+' ':'')+d,...v.slice(1)]}}]});
+const PLAN=p=>({h:'Plan',hd:'plan:',f:[
+  {id:p+'pl',l:'Indicaciones',t:'many',each:1,o:['educo','analgesia','ajusto analgesia','kine','kine motora','mantener kine','férula ROM','marcha con 2 bastones','descarga','calcio','control de peso','control con nutri','ejercicios autoadministrados','evitar sentadillas o flexiones profundas','LM','mantengo indicaciones']},
+  {id:p+'inf',l:'Infiltración',t:'text',ph:'ej: dacam / ácido hialurónico',pre:'infiltración con '},
+  {id:p+'cx',l:'Cirugía',t:'text',ph:'ej: r-LCA con HTH, paciente de acuerdo, entrego orden'},
+  {id:p+'ctl',l:'Control',t:'many',each:1,o:['control con rx','control con RM','control con imágenes','control con rx bajo estrés','control en 1 mes','control en 6 semanas','control SOS'],x:'ej: control en 3 meses'},
+  {id:p+'plt',l:'Otro',t:'area',ph:'una línea por indicación'}]});
+
+const MARCHA='RE EDUCAR MARCHA CON 2 BASTONES Y DESCARGA';
+const KOPT=['CHC - TENS','MASOTERAPIA','EJERCICIOS FORTALECIMIENTO','ROM ARTICULAR','EJERCICIOS ELONGACION',MARCHA,'EDUCAR PAUTA','ENSEÑAR PAUTA','EVITAR SENTADILLAS O FLEXIONES PROFUNDAS DE RODILLA'];
+const KTPL={
+'Kine con descarga':['CHC - TENS','MASOTERAPIA','EJERCICIOS FORTALECIMIENTO','ROM ARTICULAR','EJERCICIOS ELONGACION',MARCHA,'EDUCAR PAUTA'],
+'Kine estándar':['CHC - TENS','MASOTERAPIA','EJERCICIOS FORTALECIMIENTO','EJERCICIOS ELONGACION','ENSEÑAR PAUTA','EVITAR SENTADILLAS O FLEXIONES PROFUNDAS DE RODILLA']};
+const MODES={
+indic:[{h:'Orden de kinesiología',f:[
+  {id:'k_it',l:'Indicaciones',t:'many',o:KOPT,x:'otra',fmt:()=>{
+    const l=((S.k_lado||[])[0]||(S.lado||[])[0]||'').toUpperCase();
+    const v=[...(S.k_it||[])].sort((a,b)=>KOPT.indexOf(a)-KOPT.indexOf(b));const x=(S.k_it_x||'').trim();if(x)v.push(x);
+    return v.map(i=>'- '+(i===MARCHA?'RE EDUCAR MARCHA, CON 2 BASTONES Y DESCARGA EXTREMIDAD INFERIOR'+(l?' '+l:' ___'):i.toUpperCase()))}},
+  {id:'k_lado',l:'Lado descarga',t:'one',o:['derecha','izquierda'],fmt:()=>[]},
+  {id:'k_t',l:'Otras',t:'area',ph:'una línea por indicación',fmt:v=>v?v.map(i=>'- '+i.toUpperCase()):[]}]}],
+primera:[
+ {h:'Antecedentes',f:[
+  {id:'am',l:'Mórbidos',t:'many',o:['sana','sano','HTA','DM2','RI','DLP','hipotiroidismo','obesidad','FM'],ex:['sana','sano'],x:'otros'},
+  {id:'far',l:'Fármacos',t:'text',ph:'ej: eutirox, venlafaxina'},
+  {id:'alg',l:'Alergias',t:'one',o:['no','sí'],x:'¿cuál? ej: etoricoxib',fmt:()=>{const c=(S.alg||[])[0],x=(S.alg_x||'').trim();if(c==='no')return['alergias: no'];if(x)return['alergia a '+x];return c?['alergias: sí']:[]}},
+  {id:'qx',l:'Cirugías',t:'many',o:['no','apendicectomía','colecistectomía','cesárea','histerectomía'],ex:['no'],x:'otras',pre:'qx: '},
+  {id:'tbq',l:'Tabaco',t:'one',o:['no','suspendido','sí'],x:'detalle',pre:'tbq ',join:' '},
+  {id:'dep',l:'Deporte',t:'one',o:['no','suspendido'],x:'ej: pilates x 3',pre:'deporte: '},
+  {id:'w',l:'Trabajo',t:'text',ph:'ej: contadora auditora',pre:'w: '}]},
+ {h:'Anamnesis',f:[
+  {id:'mot',l:'Motivo',t:'one',o:['gonalgia','torsión de rodilla','dolor muslo','inestabilidad','bloqueo'],x:'otro',
+   fmt:v=>{if(!v)return[];const l=(S.lado||[])[0];return[v[0]+(l?' '+l:'')]}},
+  {id:'lado',l:'Lado',t:'one',o:LADO,fmt:()=>[]},
+  {id:'pred',l:'Predominio',t:'many',o:['anterior','medial','lateral','posterior'],fmt:v=>v?['de predominio '+v.join(' y ')]:[]},
+  {id:'evu',l:'Evolución',t:'one',o:['días','semanas','meses','años','larga data'],num:1,
+   fmt:()=>{const u=(S.evu||[])[0],n=(S.evn||'').trim();if(u==='larga data')return['larga data'];if(!u)return n?[n+' de evolución']:[];
+     const one={días:'día',semanas:'semana',meses:'mes',años:'año'}[u];return['de '+(n||'?')+' '+(n==='1'||n==='un'||n==='una'?one:u)+' de evolución']}},
+  {id:'car',l:'Carácter',t:'one',o:['mecánico','inflamatorio'],pre:'de carácter '},
+  {id:'des',l:'Desencadenante',t:'text',ph:'ej: posterior a flexión profunda'},
+  {id:'aso',l:'Síntomas',t:'many',fmt:v=>v?v.map(x=>/^(sin|dolor|mayor)/.test(x)?x:'asociado a '+x):[],o:['aumento de volumen','leve aumento de volumen','sin aumento de volumen','impotencia funcional','inestabilidad','bloqueo','parestesias','claudicación','dolor al subir escaleras','dolor al bajar escaleras','mayor con flexiones','dolor al ponerse de pie']},
+  {id:'inf0',l:'Infiltraciones',t:'one',o:['no se ha infiltrado','se infiltró'],x:'ej: con PRP ambas rodillas',join:' '},
+  {id:'kin0',l:'Kine previa',t:'text',ph:'ej: 8 sesiones con regular respuesta',pre:'kine: '},
+  {id:'ext',l:'Extrasistema',t:'text',ph:'ej: evaluada en Indisa, se indicó kine'},
+  {id:'ant',l:'Otros',t:'area',ph:'una línea por dato'}]},
+ EF(''),IMG(''),DG(''),PLAN('')],
+control:[
+ {h:'Evolución',f:[
+  {id:'c_ev',l:'Estado',t:'many',each:1,o:['bien','mejor','en mejores condiciones','mejoría sintomática parcial','persiste con dolor','leve dolor','sin dolor','sin inestabilidad','refiere inestabilidad','sin analgesia'],x:'otro'},
+  {id:'c_ses',l:'Sesiones kine',t:'text',ph:'n°',fmt:v=>v?['realizó '+v[0]+' sesiones de kine']:[]},
+  {id:'c_adh',l:'Adherencia',t:'one',o:['buena','regular','mala'],fmt:v=>v?[v[0]+' adherencia']:[]},
+  {id:'c_evt',l:'Otros',t:'area',ph:'una línea por dato'}]},
+ IMG('c_'),EF('c_'),DG('c_'),PLAN('c_')]};
+
+const TPL={
+'Rotura LCA':{mot:['torsión de rodilla'],aso:['aumento de volumen','inestabilidad'],eje:['neutro'],derr:['derrame +'],rom:['completo'],est:['inestable'],lach:['+'],caj:['+'],bva:['neg'],men:['neg'],obs:['obs'],dg:'rotura LCA',pl:['educo','analgesia','kine'],ctl:['control con RM']},
+'Rotura meniscal':{mot:['gonalgia'],car:['mecánico'],aso:['aumento de volumen','bloqueo'],eje:['neutro'],derr:['leve derrame'],rom:['completo'],dol:['interlínea medial'],est:['estable'],lach:['neg'],men:['+'],obs:['obs'],dg:'rotura menisco medial',pl:['educo','analgesia','kine'],ctl:['control con RM']},
+'Disfunción PF':{mot:['gonalgia'],pred:['anterior'],car:['mecánico'],aso:['sin aumento de volumen','mayor con flexiones','dolor al subir escaleras'],eje:['neutro'],derr:['sin derrame'],rom:['completo'],dol:['pf'],neg:['sin dolor interlíneas'],est:['estable'],men:['neg'],obs:['obs'],dg:'disfunción pf',pl:['educo','analgesia','kine','evitar sentadillas o flexiones profundas'],plt:'control con RM en caso de persistencia de síntomas'},
+'Condropatía PF':{mot:['gonalgia'],pred:['anterior'],car:['mecánico'],aso:['mayor con flexiones','dolor al bajar escaleras'],eje:['valgo'],derr:['sin derrame'],rom:['completo'],crep:['crépitos a la flexión'],dol:['pf'],neg:['sin dolor interlíneas'],est:['estable'],men:['neg'],obs:['obs'],dg:'condropatía pf',pl:['educo','analgesia','kine'],ctl:['control con RM']},
+'Gonartrosis':{mot:['gonalgia'],evu:['larga data'],car:['mecánico'],aso:['aumento de volumen'],eje:['varo'],derr:['leve derrame'],rom:['completo'],crep:['crépitos a la flexión'],dol:['interlínea medial'],est:['estable'],obs:['obs'],dg:'gonartrosis',pl:['educo','analgesia','kine','control de peso'],ctl:['control con rx']},
+'Esguince LCM':{mot:['torsión de rodilla'],aso:['aumento de volumen'],eje:['neutro'],derr:['leve derrame'],dol:['cóndilo femoral medial'],est:['inestable'],lach:['neg'],bva:['grado b'],men:['neg'],obs:['obs'],dg:'esguince LCM',pl:['educo','analgesia','férula ROM','kine'],ctl:['control con rx bajo estrés','control en 6 semanas']},
+'Edema óseo / sobrecarga':{mot:['gonalgia'],car:['mecánico'],aso:['aumento de volumen'],eje:['neutro'],derr:['mínimo derrame'],rom:['completo'],dol:['cóndilo femoral medial'],neg:['sin dolor interlíneas'],est:['estable'],men:['neg'],eft:'tinel +',obs:['obs'],dg:'edema óseo por sobrecarga cóndilo femoral medial',pl:['educo','analgesia','marcha con 2 bastones','descarga'],ctl:['control con RM']}
+};
+const KEEP=new Set(['lado','evn','evu']);
+function applyTpl(n){
+  for(const f of MODES.primera.slice(1).flatMap(x=>x.f)){if(!KEEP.has(f.id)){delete S[f.id];delete S[f.id+'_x']}}
+  if(S.evuT){delete S.evu;delete S.evuT}
+  const t=TPL[n];for(const k in t){if(k==='evu'){if(S.evu)continue;S.evuT=1}S[k]=Array.isArray(t[k])?[...t[k]]:t[k]}
+  S.tpl=n;dirty=false;sync();upd();flash('Plantilla «'+n+'» cargada: revisa y ajusta');
+}
+let S={},mode='primera',dirty=false;
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const allF=()=>Object.values(MODES).flat().flatMap(s=>s.f);
+
+function field(f){
+  let h=`<div class="f"><span>${esc(f.l)}</span><div>`;
+  if(f.t==='one'||f.t==='many'){
+    h+=`<div class="row"><div class="ch">`+f.o.map(o=>`<button type="button" class="c" data-f="${f.id}" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')+`</div>`;
+    if(f.num)h+=`<input class="in-t" id="evn" data-k="evn" inputmode="numeric" placeholder="n°" style="max-width:6em">`;
+    if(f.x)h+=`<input class="in-t" id="${f.id}_x" data-k="${f.id}_x" placeholder="${esc(f.x)}">`;
+    h+=`</div>`;
+  }else if(f.t==='text')h+=`<input class="in-t" id="${f.id}" data-k="${f.id}" placeholder="${esc(f.ph||'')}">`;
+  else h+=`<textarea class="in-t" id="${f.id}" data-k="${f.id}" placeholder="${esc(f.ph||'')}"></textarea>`;
+  return h+`</div></div>`;
+}
+function render(){
+  $('form').innerHTML=(mode!=='control'?`<section class="sec tpl"><h2>Plantilla tipo</h2><p class="note" style="margin:0 0 10px">${mode==='primera'?'Rellena anamnesis, examen, diagnóstico y plan. Conserva antecedentes, lado y evolución.':'Carga la orden tipo; luego marca o desmarca lo que necesites. El lado de la descarga toma el de la consulta si no eliges otro.'}</p><div class="ch">${Object.keys(mode==='primera'?TPL:KTPL).map(n=>`<button type="button" class="c" data-tpl="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div></section>`:'')+MODES[mode].map(s=>`<section class="sec"><h2>${s.h}</h2>${s.f.map(field).join('')}</section>`).join('');
+  sync();
+}
+function sync(){
+  document.querySelectorAll('#form .c[data-f]').forEach(b=>b.setAttribute('aria-pressed',(S[b.dataset.f]||[]).includes(b.dataset.v)));
+  document.querySelectorAll('#form .c[data-tpl]').forEach(b=>b.setAttribute('aria-pressed',S[mode==='indic'?'ktpl':'tpl']===b.dataset.tpl));
+  document.querySelectorAll('#form [data-k]').forEach(e=>{if(e.value!==(S[e.dataset.k]||''))e.value=S[e.dataset.k]||''});
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+}
+function val(f){
+  if(f.t==='text'){const v=(S[f.id]||'').trim();return v?[v]:null}
+  if(f.t==='area'){const v=(S[f.id]||'').split('\n').map(x=>x.trim()).filter(Boolean);return v.length?v:null}
+  const v=[...(S[f.id]||[]),(S[f.id+'_x']||'').trim()].filter(Boolean);return v.length?v:null;
+}
+function lines(f){
+  const v=val(f);
+  if(f.fmt)return f.fmt(v);
+  if(!v)return[];
+  const pre=f.pre||'';
+  if(f.t==='area'||f.each)return v.map(x=>pre+x);
+  return[pre+v.join(f.join||', ')];
+}
+function build(){
+  const out=[];
+  for(const s of MODES[mode]){
+    const l=s.f.flatMap(lines);
+    if(s.hd&&l.length)out.push(s.hd);
+    out.push(...l);
+  }
+  if(mode==='control'&&out.length)out.unshift('CONTROL:');
+  let t=out.join('\n');
+  if($('notilde').checked)t=t.normalize('NFD').replace(/(?![\u0303])[\u0300-\u036f]/g,'').normalize('NFC');
+  return t;
+}
+function upd(){
+  if(!dirty)$('txt').value=build();
+  $('dirty').innerHTML=dirty?'<b>Editado a mano.</b> Los cambios del formulario ya no se agregan. <button class="b" id="redo" type="button">Rehacer desde el formulario</button>':'';
+  window.claude?.hot?.snapshot?.(()=>({S,mode,dirty,raw:$('txt').value,nt:$('notilde').checked}));
+}
+
+$('form').addEventListener('click',e=>{
+  const b=e.target.closest('.c');if(!b)return;
+  if(b.dataset.tpl){if(mode==='indic'){S.k_it=[...KTPL[b.dataset.tpl]];S.ktpl=b.dataset.tpl;dirty=false;sync();upd();flash('Orden «'+b.dataset.tpl+'» cargada')}else applyTpl(b.dataset.tpl);return}
+  if(b.dataset.f==='evu')delete S.evuT;
+  const f=allF().find(x=>x.id===b.dataset.f),v=b.dataset.v,cur=S[f.id]||[],ex=f.ex||[];
+  S[f.id]=cur.includes(v)?cur.filter(x=>x!==v):(f.t==='one'?[v]:ex.includes(v)?[v]:[...cur.filter(x=>!ex.includes(x)),v]);
+  sync();upd();
+});
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;upd()}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.mode;dirty=false;render();upd();scrollTo({top:0})});
+$('txt').addEventListener('input',()=>{dirty=true;upd()});
+$('dirty').addEventListener('click',e=>{if(e.target.id==='redo'){dirty=false;upd()}});
+$('notilde').addEventListener('change',upd);
+
+let armed=0;
+$('clear').addEventListener('click',()=>{
+  if(!armed){armed=setTimeout(()=>{armed=0;$('clear').textContent='Nuevo paciente'},3000);$('clear').textContent='¿Borrar todo? Toca de nuevo';return}
+  clearTimeout(armed);armed=0;$('clear').textContent='Nuevo paciente';
+  S={};dirty=false;mode='primera';render();upd();scrollTo({top:0});flash('Formulario en blanco');
+});
+function flash(m){$('msg').textContent=m;setTimeout(()=>$('msg').textContent='',2500)}
+$('copy').addEventListener('click',async()=>{
+  const t=$('txt').value;if(!t){flash('No hay nada que copiar aún');return}
+  try{await navigator.clipboard.writeText(t);flash('Copiado ✓ — pégalo en la ficha')}
+  catch{$('txt').select();try{document.execCommand('copy');flash('Copiado ✓')}catch{flash('Selecciona el texto y copia con Ctrl/Cmd + C')}}
+});
+
+const start=d=>{if(d&&d.S){S=d.S;mode=d.mode||'primera';dirty=!!d.dirty;$('notilde').checked=!!d.nt}render();if(dirty&&d.raw!=null)$('txt').value=d.raw;upd()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
