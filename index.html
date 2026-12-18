@@ -15,9 +15,42 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Frankli
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gate{display:none}
+html.locked body>*:not(#gate){display:none!important}
+html.locked #gate{display:flex;min-height:100dvh;align-items:center;justify-content:center;padding:16px}
+#gate form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px;display:grid;gap:10px}
+#gate h1{margin:0;font-size:20px;color:var(--ac)}
+#gate input[type=password]{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px;font-size:16px}
+#gate label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+#gate button{border:0;border-radius:10px;padding:10px;font-weight:600;background:var(--ac);color:#fff;cursor:pointer;font-size:15px}
+#gerr{color:var(--hot);font-size:14px;min-height:1.2em;margin:0}
 </style>
+<script>
+/* Clave de acceso: solo se guarda el hash SHA-256 de SALT+clave. Disuasivo, no seguridad real. */
+const GATE={salt:'rodilla-v1:',hash:'c4a524bc44d8624ad9cecc5d13e73d0f76d7fd2c2552e309196faa91d3a91656'};
+if(!GATE.hash||![localStorage,sessionStorage].some(st=>{try{return st.getItem('gate')===GATE.hash}catch{return false}}))document.documentElement.classList.add('locked');
+</script>
 </head>
 <body>
+<div id="gate"><form id="gform">
+  <h1>Registro policlínico de rodilla</h1>
+  <input type="password" id="gpw" placeholder="Clave" autocomplete="current-password" aria-label="Clave" autofocus>
+  <label><input type="checkbox" id="grem"> Recordar en este equipo</label>
+  <button type="submit">Entrar</button>
+  <p id="gerr" aria-live="polite"></p>
+</form></div>
+<script>
+document.getElementById('gform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pw=document.getElementById('gpw').value,err=document.getElementById('gerr');
+  let h='';
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(GATE.salt+pw));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch{err.textContent='Este navegador no permite verificar la clave.';return}
+  if(h!==GATE.hash){err.textContent='Clave incorrecta';document.getElementById('gpw').select();return}
+  try{(document.getElementById('grem').checked?localStorage:sessionStorage).setItem('gate',h)}catch{}
+  document.documentElement.classList.remove('locked');
+});
+</script>
 <style>
 header{background:var(--ac);color:#fff;padding:18px 16px}
 header .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
