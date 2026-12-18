@@ -188,7 +188,7 @@ const EF=p=>({h:'Examen físico',hd:'ef:',f:[
   {id:p+'bvr',l:'Bostezo varo',t:'one',o:['neg','grado a','grado b','grado c'],pre:'bostezo en varo '},
   {id:p+'men',l:'Signos meniscales',t:'one',o:['neg','+'],pre:'signos meniscales '},
   {id:p+'eft',l:'Otros hallazgos',t:'area',ph:'una línea por hallazgo (ej: tinnel +)'}]});
-const IMG=p=>({h:'Imágenes',f:[
+const IMG=p=>({h:'Imágenes',hd:'exs:',f:[
   {id:p+'rx',l:'Rx',t:'text',ph:'ej: valgo 4° izq, gonartrosis tricompartimental',pre:'rx: '},
   {id:p+'rm',l:'RM',t:'area',ph:'informe resumido',fmt:v=>v?['rm:',...v]:[]}]});
 const DG=p=>({h:'Diagnóstico',hd:'dg:',f:[
@@ -223,7 +223,7 @@ primera:[
   {id:'tbq',l:'Tabaco',t:'one',o:['no','suspendido','sí'],x:'detalle',pre:'tbq ',join:' '},
   {id:'dep',l:'Deporte',t:'one',o:['no','suspendido'],x:'ej: pilates x 3',pre:'deporte: '},
   {id:'w',l:'Trabajo',t:'text',ph:'ej: contadora auditora',pre:'w: '}]},
- {h:'Anamnesis',f:[
+ {h:'Anamnesis',hd:'anamnesis:',f:[
   {id:'mot',l:'Motivo',t:'one',o:['gonalgia','torsión de rodilla','dolor muslo','inestabilidad','bloqueo'],x:'otro',
    fmt:v=>{if(!v)return[];const l=(S.lado||[])[0];return[v[0]+(l?' '+l:'')]}},
   {id:'lado',l:'Lado',t:'one',o:LADO,fmt:()=>[]},
@@ -308,7 +308,9 @@ function build(){
   const out=[];
   for(const s of MODES[mode]){
     const l=s.f.flatMap(lines);
-    if(s.hd&&l.length)out.push(s.hd);
+    if(!l.length)continue;
+    if(out.length&&mode!=='indic')out.push('');
+    if(s.hd)out.push(s.hd);
     out.push(...l);
   }
   if(mode==='control'&&out.length)out.unshift('CONTROL:');
@@ -346,9 +348,12 @@ $('clear').addEventListener('click',()=>{
 function flash(m){$('msg').textContent=m;setTimeout(()=>$('msg').textContent='',2500)}
 $('copy').addEventListener('click',async()=>{
   const t=$('txt').value;if(!t){flash('No hay nada que copiar aún');return}
-  try{await navigator.clipboard.writeText(t);flash('Copiado ✓ — pégalo en la ficha')}
-  catch{$('txt').select();try{document.execCommand('copy');flash('Copiado ✓')}catch{flash('Selecciona el texto y copia con Ctrl/Cmd + C')}}
+  const html=t.split('\n').map(l=>{const e=esc(l);return HDR.test(l.trim())?'<b>'+e+'</b>':e}).join('<br>');
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<div style="font-family:inherit">'+html+'</div>'],{type:'text/html'})})]);flash('Copiado ✓ — pégalo en la ficha')}
+  catch{try{await navigator.clipboard.writeText(t);flash('Copiado ✓ (sin negrita)')}
+  catch{$('txt').select();try{document.execCommand('copy');flash('Copiado ✓')}catch{flash('Selecciona el texto y copia con Ctrl/Cmd + C')}}}
 });
+const HDR=/^(control|anamnesis|ef|exs|dg|plan):$/i;
 
 const GAL=[
  ['anatomia-rodilla.jpg','Anatomía de la rodilla','Vista lateral y frontal: fémur, tibia, rótula, meniscos, ligamentos cruzados y colaterales, cartílago.'],
