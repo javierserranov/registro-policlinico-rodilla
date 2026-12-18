@@ -9,3 +9,7 @@ Formulario web para registrar atenciones del policlínico de traumatología de r
 Todo funciona en el navegador: no envía ni guarda datos de pacientes.
 
 Uso: abrir `index.html` o la página publicada en GitHub Pages.
+
+## Imágenes para pacientes
+
+La pestaña **Imágenes** muestra láminas para explicar en consulta (anatomía, eje, banda iliotibial, artrosis, prótesis). Se abren en pantalla completa y se pasan con las flechas. Para agregar una, sube el archivo a `img/` y añade una línea a la lista `GAL` en `index.html`.
